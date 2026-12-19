@@ -1,0 +1,49 @@
+/* LVB Vouchers Admin */
+.lvb-vouchers-table th,
+.lvb-vouchers-table td { vertical-align: middle; }
+.lvb-vouchers-table td { padding: 10px 12px; }
+.lvb-badge { display: inline-block; }
+
+.lvb-voucher-view {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: start;
+}
+@media (max-width: 960px) {
+    .lvb-voucher-view { grid-template-columns: 1fr; }
+}
+.lvb-voucher-main .form-table th { width: 160px; }
+.lvb-actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.lvb-voucher-side {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 16px 20px;
+}
+.lvb-voucher-side h2 {
+    margin-top: 0;
+    font-size: 15px;
+}
+.lvb-events { list-style: none; margin: 0; padding: 0; }
+.lvb-events li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+.lvb-events li:last-child { border-bottom: 0; }
+.lvb-events .t { color: #777; }
+.lvb-events .type {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    background: #f0f0f1;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 11px;
+}
+.lvb-events .actor { color: #555; }
+.lvb-events .notes { margin-top: 4px; color: #555; }
+.lvb-row-actions a { margin-right: 4px; }

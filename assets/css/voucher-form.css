@@ -1,0 +1,198 @@
+/* LVB Voucher Order Form
+ * Styled to blend with the Wakesurf theme (dark cyan + white).
+ */
+
+.lvb-voucher-form {
+  --lvb-vf-bg: #0A1620;
+  --lvb-vf-panel: #0F1F2C;
+  --lvb-vf-text: #E6F7FB;
+  --lvb-vf-muted: #8FB1BD;
+  --lvb-vf-accent: #4FD1E6;
+  --lvb-vf-border: #1C2F3F;
+  --lvb-vf-err: #FF6B6B;
+
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 28px;
+  background: var(--lvb-vf-bg);
+  border: 1px solid var(--lvb-vf-border);
+  border-radius: 12px;
+  color: var(--lvb-vf-text);
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.lvb-voucher-form h3 {
+  color: var(--lvb-vf-text);
+  font-size: 1.05rem;
+  margin: 0 0 14px 0;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.lvb-vf-step {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--lvb-vf-border);
+}
+.lvb-vf-step:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.lvb-vf-tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.lvb-vf-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--lvb-vf-panel);
+  border: 1px solid var(--lvb-vf-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.lvb-vf-tier input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lvb-vf-tier:hover {
+  border-color: var(--lvb-vf-accent);
+}
+.lvb-vf-tier.is-selected {
+  border-color: var(--lvb-vf-accent);
+  background: #122939;
+  box-shadow: 0 0 0 1px var(--lvb-vf-accent) inset;
+}
+.lvb-vf-tier-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.lvb-vf-tier-amount {
+  color: var(--lvb-vf-accent);
+  font-size: 0.95rem;
+}
+
+.lvb-vf-custom-amount {
+  margin-top: 14px;
+}
+.lvb-vf-custom-amount label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lvb-vf-muted);
+  font-size: 0.9rem;
+}
+
+.lvb-vf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.lvb-voucher-form label.lvb-vf-full,
+.lvb-voucher-form .lvb-vf-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lvb-voucher-form label > span {
+  color: var(--lvb-vf-muted);
+  font-size: 0.9rem;
+}
+
+.lvb-voucher-form input[type="text"],
+.lvb-voucher-form input[type="email"],
+.lvb-voucher-form input[type="number"] {
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--lvb-vf-panel);
+  color: var(--lvb-vf-text);
+  border: 1px solid var(--lvb-vf-border);
+  border-radius: 7px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.lvb-voucher-form input:focus {
+  outline: 2px solid var(--lvb-vf-accent);
+  outline-offset: 1px;
+  border-color: var(--lvb-vf-accent);
+}
+
+.lvb-vf-hint {
+  color: var(--lvb-vf-muted);
+  font-size: 0.9rem;
+  margin: 0 0 12px 0;
+}
+
+.lvb-vf-consents {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lvb-vf-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--lvb-vf-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.lvb-vf-check input {
+  margin-top: 3px;
+}
+.lvb-vf-check a {
+  color: var(--lvb-vf-accent);
+  text-decoration: underline;
+}
+
+.lvb-vf-actions {
+  margin-top: 24px;
+  text-align: right;
+}
+.lvb-vf-submit {
+  padding: 13px 28px;
+  background: var(--lvb-vf-accent);
+  color: #0A1620;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: filter 0.15s;
+}
+.lvb-vf-submit:hover { filter: brightness(1.08); }
+.lvb-vf-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lvb-vf-status {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.lvb-vf-status.is-success {
+  background: #113a2e;
+  color: #a7efcf;
+  border: 1px solid #2d7a60;
+}
+.lvb-vf-status.is-error {
+  background: #3a1117;
+  color: #ffc4c9;
+  border: 1px solid #a33a45;
+}
+
+@media (max-width: 520px) {
+  .lvb-voucher-form { padding: 22px 18px; }
+  .lvb-vf-submit { width: 100%; }
+  .lvb-vf-actions { text-align: center; }
+}

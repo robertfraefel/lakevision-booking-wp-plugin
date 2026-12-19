@@ -3,7 +3,7 @@
  * Plugin Name: LakeVision Booking
  * Plugin URI:  https://github.com/robertfraefel/lakevision-booking-wp-plugin
  * Description: Flexible booking system with Google Calendar integration, time-slot management and email notifications.
- * Version:     1.12.2
+ * Version:     1.13.2
  * Author:      LakeVision
  * Author URI:  https://lakevision.ch
  * License:     GPL-2.0+
@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants
-define( 'LVB_VERSION',     '1.12.2' );
+define( 'LVB_VERSION',     '1.13.2' );
 define( 'LVB_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LVB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LVB_PLUGIN_FILE', __FILE__ );
@@ -63,7 +63,14 @@ require_once LVB_PLUGIN_DIR . 'includes/class-shortcode.php';
 require_once LVB_PLUGIN_DIR . 'includes/class-intake-form.php';
 require_once LVB_PLUGIN_DIR . 'includes/class-calendar-api.php';
 require_once LVB_PLUGIN_DIR . 'includes/class-updater.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-vouchers.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-voucher-pdf.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-voucher-qr-bill.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-voucher-notifications.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-voucher-form.php';
+require_once LVB_PLUGIN_DIR . 'includes/class-voucher-cron.php';
 require_once LVB_PLUGIN_DIR . 'admin/class-admin.php';
+require_once LVB_PLUGIN_DIR . 'admin/class-vouchers-admin.php';
 
 /**
  * Main plugin class (singleton).
@@ -142,6 +149,14 @@ final class LakeVision_Booking {
         // Email reminder cron
         add_action( 'lvb_send_reminder', [ 'LVB_Notifications', 'send_reminder' ] );
 
+        // Vouchers: public form AJAX + daily cron + admin.
+        add_action( 'wp_ajax_lvb_submit_voucher',        [ 'LVB_Voucher_Form', 'ajax_submit' ] );
+        add_action( 'wp_ajax_nopriv_lvb_submit_voucher', [ 'LVB_Voucher_Form', 'ajax_submit' ] );
+        LVB_Voucher_Cron::register();
+        if ( is_admin() ) {
+            LVB_Vouchers_Admin::register();
+        }
+
         // Google Calendar health check (daily)
         add_action( 'lvb_calendar_health_check', [ 'LVB_Google_Calendar', 'health_check' ] );
         if ( ! wp_next_scheduled( 'lvb_calendar_health_check' ) ) {
@@ -174,6 +189,7 @@ final class LakeVision_Booking {
 
         LVB_Shortcode::register();
         LVB_Intake_Form::register();
+        LVB_Voucher_Form::register();
     }
 
     /**
@@ -240,6 +256,7 @@ final class LakeVision_Booking {
      */
     public static function deactivate() {
         wp_clear_scheduled_hook( 'lvb_calendar_health_check' );
+        LVB_Voucher_Cron::unschedule();
     }
 }
 

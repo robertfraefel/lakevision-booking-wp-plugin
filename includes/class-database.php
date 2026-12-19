@@ -135,6 +135,44 @@ class LVB_Database {
             KEY idx_start    (start_datetime)
         ) $charset;";
 
+        // Vouchers (gift certificates)
+        $tables[] = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}lvb_vouchers (
+            id               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            code             VARCHAR(32)     NOT NULL,
+            amount           DECIMAL(10,2)   NOT NULL,
+            buyer_email      VARCHAR(255)    NOT NULL,
+            from_name        VARCHAR(255)    NOT NULL,
+            for_name         VARCHAR(255)    NOT NULL,
+            message          TEXT            DEFAULT NULL,
+            status           ENUM('pending','paid','redeemed','cancelled') NOT NULL DEFAULT 'pending',
+            valid_until      DATE            NOT NULL,
+            created_at       DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            paid_at          DATETIME        DEFAULT NULL,
+            redeemed_at      DATETIME        DEFAULT NULL,
+            reminder_sent_at DATETIME        DEFAULT NULL,
+            cancelled_at     DATETIME        DEFAULT NULL,
+            ip_hash          VARCHAR(64)     DEFAULT NULL,
+            PRIMARY KEY (id),
+            UNIQUE KEY code (code),
+            KEY idx_status   (status),
+            KEY idx_buyer    (buyer_email),
+            KEY idx_created  (created_at)
+        ) $charset;";
+
+        // Voucher events (audit log)
+        $tables[] = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}lvb_voucher_events (
+            id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            voucher_id  BIGINT UNSIGNED NOT NULL,
+            event_type  VARCHAR(50)     NOT NULL,
+            actor       VARCHAR(100)    DEFAULT NULL,
+            notes       TEXT            DEFAULT NULL,
+            created_at  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_voucher (voucher_id),
+            KEY idx_type    (event_type),
+            KEY idx_created (created_at)
+        ) $charset;";
+
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         foreach ( $tables as $sql ) {
             dbDelta( $sql );
