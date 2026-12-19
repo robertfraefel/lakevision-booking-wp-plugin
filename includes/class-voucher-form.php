@@ -209,10 +209,6 @@ class LVB_Voucher_Form {
                     <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                 </div>
 
-                <?php if ( $turnstile_site ) : ?>
-                    <div class="cf-turnstile" data-sitekey="<?php echo esc_attr( $turnstile_site ); ?>" data-theme="dark" data-size="flexible"></div>
-                <?php endif; ?>
-
                 <div class="lvb-vf-consents">
                     <label class="lvb-vf-check">
                         <input type="checkbox" name="consent_privacy" required>
@@ -224,6 +220,13 @@ class LVB_Voucher_Form {
                     </label>
                 </div>
             </div>
+
+            <?php if ( $turnstile_site ) : ?>
+                <div class="lvb-vf-turnstile">
+                    <p class="lvb-vf-turnstile-label">Sicherheits-Check (automatisch)</p>
+                    <div class="cf-turnstile" data-sitekey="<?php echo esc_attr( $turnstile_site ); ?>" data-theme="dark"></div>
+                </div>
+            <?php endif; ?>
 
             <div class="lvb-vf-actions">
                 <button type="submit" class="lvb-vf-submit">Gutschein bestellen</button>
