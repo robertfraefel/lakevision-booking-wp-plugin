@@ -195,7 +195,7 @@ class LVB_Voucher_PDF {
     }
     .forline {
         position: absolute;
-        top: 135mm;
+        top: 129mm;
         left: 12mm;
         color: #8FB1BD;
         font-size: 8.5pt;
@@ -237,7 +237,7 @@ class LVB_Voucher_PDF {
     }
     .corner-br {
         position: absolute;
-        bottom: 4mm; right: 4mm;
+        top: 132mm; left: 194mm;
         width: 12mm; height: 12mm;
         border-bottom: 0.5pt solid #00F5C4;
         border-right: 0.5pt solid #00F5C4;
@@ -384,7 +384,6 @@ class LVB_Voucher_PDF {
     <div class="stub">
         <div class="stub-inner">
             <span class="corner-tr"></span>
-            <span class="corner-br"></span>
 
             <div class="wert-label">Wert</div>
             <div class="amount">
@@ -404,6 +403,8 @@ class LVB_Voucher_PDF {
     <?php if ( $valid_until ) : ?>
         <div class="valid">Gültig bis <b><?php echo esc_html( $valid_until ); ?></b></div>
     <?php endif; ?>
+
+    <div class="corner-br"></div>
 
     <div class="qr-block">
         <?php if ( $qr_uri ) : ?>
