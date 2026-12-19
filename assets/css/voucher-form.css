@@ -72,11 +72,18 @@
 }
 .lvb-vf-tier-label {
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+}
+.lvb-vf-tier-sub {
+  color: var(--lvb-vf-muted);
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+  line-height: 1.3;
 }
 .lvb-vf-tier-amount {
   color: var(--lvb-vf-accent);
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .lvb-vf-custom-amount {

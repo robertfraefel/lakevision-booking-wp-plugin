@@ -187,11 +187,11 @@ class LVB_Voucher_Form {
                 <div class="lvb-vf-grid">
                     <label>
                         <span>Von (Absender)</span>
-                        <input type="text" name="from_name" maxlength="100" required placeholder="z.&nbsp;B. Lea &amp; Alain">
+                        <input type="text" name="from_name" maxlength="100" required placeholder="z.&nbsp;B. Mama &amp; Papa">
                     </label>
                     <label>
                         <span>Für (Empfänger)</span>
-                        <input type="text" name="for_name" maxlength="100" required placeholder="z.&nbsp;B. Frankie">
+                        <input type="text" name="for_name" maxlength="100" required placeholder="z.&nbsp;B. Sarah">
                     </label>
                 </div>
             </div>
@@ -210,7 +210,7 @@ class LVB_Voucher_Form {
                 </div>
 
                 <?php if ( $turnstile_site ) : ?>
-                    <div class="cf-turnstile" data-sitekey="<?php echo esc_attr( $turnstile_site ); ?>" data-theme="auto"></div>
+                    <div class="cf-turnstile" data-sitekey="<?php echo esc_attr( $turnstile_site ); ?>" data-theme="dark" data-size="flexible"></div>
                 <?php endif; ?>
 
                 <div class="lvb-vf-consents">
