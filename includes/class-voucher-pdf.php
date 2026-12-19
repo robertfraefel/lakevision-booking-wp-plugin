@@ -28,10 +28,11 @@ class LVB_Voucher_PDF {
 
         $qr_uri = self::qr_data_uri( home_url( '/' ) );
 
-        $logo_path = LVB_PLUGIN_DIR . 'assets/images/voucher-logo.svg';
+        // Dompdf paints SVG gradients black, so use the PNG exported from voucher-logo.svg.
+        $logo_path = LVB_PLUGIN_DIR . 'assets/images/voucher-logo.png';
         $logo_uri  = '';
         if ( is_readable( $logo_path ) ) {
-            $logo_uri = 'data:image/svg+xml;base64,' . base64_encode( file_get_contents( $logo_path ) );
+            $logo_uri = 'data:image/png;base64,' . base64_encode( file_get_contents( $logo_path ) );
         }
 
         // Render the photo fade as a GD-generated vertical alpha gradient PNG.
