@@ -101,28 +101,16 @@ class LVB_Voucher_Form {
     }
 
     /**
-     * Current voucher amount tiers, read live from the theme customizer.
-     * Falls back to defaults if theme not active.
+     * Voucher amount tiers tied to the real LakeVision session prices.
      *
-     * @return array [ [ 'key' => 'rookie', 'label' => 'Rookie', 'amount' => 199 ], ... ]
+     * @return array [ [ 'key' => '1_session', 'label' => 'Eine Session', 'sub' => '15 Min WakeSurf', 'amount' => 70 ], ... ]
      */
     public static function tiers() {
-        $defaults = [
-            [ 'key' => 'rookie',   'label' => 'Rookie',   'default' => 199 ],
-            [ 'key' => 'progress', 'label' => 'Progress', 'default' => 229 ],
-            [ 'key' => 'crew',     'label' => 'Crew',     'default' => 299 ],
+        return [
+            [ 'key' => '1_session',  'label' => '1 Session',     'sub' => '15 Min WakeSurf / WakeBoard', 'amount' => 70  ],
+            [ 'key' => '2_sessions', 'label' => '2 Sessions',    'sub' => 'Für Pärchen oder Duo',        'amount' => 140 ],
+            [ 'key' => 'group',      'label' => 'Gruppen-Session','sub' => '60 Min · 1–6 Personen',       'amount' => 250 ],
         ];
-        $out = [];
-        foreach ( $defaults as $d ) {
-            $raw    = get_theme_mod( 'wakesurf_price_' . $d['key'], 'CHF ' . $d['default'] );
-            // Parse first integer from strings like "CHF 199" or "ab CHF 299".
-            $amount = $d['default'];
-            if ( preg_match( '/(\d+)/', (string) $raw, $m ) ) {
-                $amount = (int) $m[1];
-            }
-            $out[] = [ 'key' => $d['key'], 'label' => $d['label'], 'amount' => $amount ];
-        }
-        return $out;
     }
 
     /**
@@ -178,6 +166,7 @@ class LVB_Voucher_Form {
                         <label class="lvb-vf-tier">
                             <input type="radio" name="tier" value="<?php echo esc_attr( $t['amount'] ); ?>">
                             <span class="lvb-vf-tier-label"><?php echo esc_html( $t['label'] ); ?></span>
+                            <span class="lvb-vf-tier-sub"><?php echo esc_html( $t['sub'] ?? '' ); ?></span>
                             <span class="lvb-vf-tier-amount">CHF <?php echo esc_html( $t['amount'] ); ?></span>
                         </label>
                     <?php endforeach; ?>
