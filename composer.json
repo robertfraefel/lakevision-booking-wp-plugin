@@ -5,7 +5,9 @@
     "require": {
         "php": ">=8.1",
         "sprain/swiss-qr-bill": "^4.3",
-        "dompdf/dompdf": "^3.0"
+        "dompdf/dompdf": "^3.0",
+        "endroid/qr-code": "~6.0.0",
+        "bacon/bacon-qr-code": "~3.0.0"
     },
     "config": {
         "optimize-autoloader": true,

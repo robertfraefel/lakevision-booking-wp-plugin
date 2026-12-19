@@ -58,18 +58,17 @@ class LVB_Voucher_PDF {
      * Generate a QR-code PNG data URI.
      */
     private static function qr_data_uri( $text ) {
-        if ( ! class_exists( '\Endroid\QrCode\QrCode' ) ) {
+        if ( ! class_exists( '\\Endroid\\QrCode\\Builder\\Builder' ) ) {
             return '';
         }
-        $builder = new \Endroid\QrCode\Builder\Builder(
-            writer: new \Endroid\QrCode\Writer\PngWriter()
+        $builder = new \Endroid\QrCode\Builder\Builder();
+        $result  = $builder->build(
+            writer: new \Endroid\QrCode\Writer\PngWriter(),
+            data: (string) $text,
+            encoding: new \Endroid\QrCode\Encoding\Encoding( 'UTF-8' ),
+            size: 600,
+            margin: 0
         );
-        $result = $builder
-            ->data( $text )
-            ->encoding( new \Endroid\QrCode\Encoding\Encoding( 'UTF-8' ) )
-            ->size( 600 )
-            ->margin( 0 )
-            ->build();
         return $result->getDataUri();
     }
 
