@@ -647,3 +647,8 @@
     .lvb-form-row { grid-template-columns: 1fr; gap: 0; }
     .lvb-slots-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+.lvb-turnstile {
+    min-height: 65px;
+    margin-bottom: 16px;
+}

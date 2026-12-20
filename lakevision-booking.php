@@ -3,7 +3,7 @@
  * Plugin Name: LakeVision Booking
  * Plugin URI:  https://github.com/robertfraefel/lakevision-booking-wp-plugin
  * Description: Flexible booking system with Google Calendar integration, time-slot management and email notifications.
- * Version:     1.13.8
+ * Version:     1.13.9
  * Author:      LakeVision
  * Author URI:  https://lakevision.ch
  * License:     GPL-2.0+
@@ -225,6 +225,8 @@ final class LakeVision_Booking {
             'disclaimerEnabled'  => (bool) get_option( 'lvb_disclaimer_enabled', '1' ),
             'serviceLabel'       => get_option( 'lvb_service_label', 'Service' ),
             'slotRealignGrid'    => max( 1, (int) get_option( 'lvb_slot_realign_grid', 15 ) ),
+            'turnstileSiteKey'   => (string) get_option( 'lvb_turnstile_site_key', '' ),
+            'botCheckFailed'     => LVB_Shortcode::bot_check_failed_message(),
         ] );
 
         // Intake form assets

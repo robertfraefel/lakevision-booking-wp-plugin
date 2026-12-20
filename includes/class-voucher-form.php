@@ -307,7 +307,7 @@ class LVB_Voucher_Form {
     /**
      * Verify a Cloudflare Turnstile token server-side.
      */
-    private static function verify_turnstile( $token, $secret ) {
+    public static function verify_turnstile( $token, $secret ) {
         if ( '' === $token ) return false;
         $resp = wp_remote_post( 'https://challenges.cloudflare.com/turnstile/v0/siteverify', [
             'timeout' => 8,
@@ -322,7 +322,7 @@ class LVB_Voucher_Form {
         return ! empty( $json['success'] );
     }
 
-    private static function client_ip() {
+    public static function client_ip() {
         foreach ( [ 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR' ] as $key ) {
             if ( ! empty( $_SERVER[ $key ] ) ) {
                 $ip = explode( ',', (string) $_SERVER[ $key ] )[0];

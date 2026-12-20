@@ -35,6 +35,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class LVB_Shortcode {
 
+    const MAX_BOOKINGS_PER_HOUR = 5;
+    const CONTACT               = '+41 79 795 67 06 oder info@lakevision.ch';
+
     /**
      * Register the [lvb_booking] shortcode with WordPress.
      *
@@ -86,6 +89,17 @@ class LVB_Shortcode {
         // Enqueue assets – they were registered on wp_enqueue_scripts.
         wp_enqueue_style( 'lvb-booking' );
         wp_enqueue_script( 'lvb-booking' );
+
+        $turnstile_enabled = self::turnstile_enabled();
+        if ( $turnstile_enabled ) {
+            wp_enqueue_script(
+                'lvb-booking-turnstile',
+                'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lvbBookingTurnstileReady',
+                [ 'lvb-booking' ],
+                null,
+                true
+            );
+        }
 
         // Output accent color overrides if configured. The second stop
         // defaults to empty so --lvb-accent2 inherits from --lvb-accent
@@ -250,7 +264,13 @@ class LVB_Shortcode {
                         </label>
                     </div>
                     <?php endif; ?>
-                    <div id="lvb-form-error" class="lvb-error" style="display:none;"></div>
+                    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+                        <label>Website<input type="text" id="lvb-website" name="website" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <?php if ( $turnstile_enabled ) : ?>
+                    <div id="lvb-turnstile" class="lvb-turnstile"></div>
+                    <?php endif; ?>
+                    <div id="lvb-form-error" class="lvb-error" role="alert" style="display:none;"></div>
                     <button type="submit" class="lvb-btn-primary" id="lvb-submit-btn">
                         Jetzt buchen
                     </button>
@@ -570,6 +590,18 @@ class LVB_Shortcode {
     public static function ajax_submit_booking() {
         check_ajax_referer( 'lvb_booking_nonce', 'nonce' );
 
+        // Browsers can autofill the honeypot, so report an error instead of a fake success.
+        if ( ! empty( $_POST['website'] ) ) {
+            wp_send_json_error( [ 'message' => self::bot_check_failed_message() ] );
+            return;
+        }
+
+        $rate_key = 'lvb_booking_rate_' . hash( 'sha256', LVB_Voucher_Form::client_ip() . wp_salt( 'secure_auth' ) );
+        if ( (int) get_transient( $rate_key ) >= self::MAX_BOOKINGS_PER_HOUR ) {
+            wp_send_json_error( [ 'message' => 'Zu viele Buchungen in kurzer Zeit. Bitte versuche es später erneut oder melde dich direkt bei uns: ' . self::CONTACT ] );
+            return;
+        }
+
         // Validate required fields
         $required = [ 'first_name', 'last_name', 'email', 'start_datetime', 'service_id' ];
         foreach ( $required as $field ) {
@@ -609,12 +641,22 @@ class LVB_Shortcode {
             }
         }
 
+        if ( self::turnstile_enabled() ) {
+            $token = sanitize_text_field( wp_unslash( $_POST['cf_turnstile_response'] ?? '' ) );
+            if ( ! LVB_Voucher_Form::verify_turnstile( $token, (string) get_option( 'lvb_turnstile_secret_key', '' ) ) ) {
+                wp_send_json_error( [ 'message' => self::bot_check_failed_message() ] );
+                return;
+            }
+        }
+
         $booking_id = LVB_Booking_Manager::create_booking( $data );
 
         if ( is_wp_error( $booking_id ) ) {
             wp_send_json_error( [ 'message' => $booking_id->get_error_message() ] );
             return;
         }
+
+        set_transient( $rate_key, (int) get_transient( $rate_key ) + 1, HOUR_IN_SECONDS );
 
         $booking  = LVB_Database::get_by_id( 'bookings', $booking_id );
         $service  = LVB_Database::get_by_id( 'services', $booking['service_id'] );
@@ -629,6 +671,14 @@ class LVB_Shortcode {
             'time'         => $start->format( 'H:i' ) . ' – ' . $end->format( 'H:i' ),
             'message'      => __( 'Booking confirmed! Check your email for details.', 'lakevision-booking' ),
         ] );
+    }
+
+    private static function turnstile_enabled() {
+        return get_option( 'lvb_turnstile_site_key', '' ) && get_option( 'lvb_turnstile_secret_key', '' );
+    }
+
+    public static function bot_check_failed_message() {
+        return 'Der Sicherheits-Check hat nicht geklappt. Bitte versuche es nochmals oder melde dich direkt bei uns: ' . self::CONTACT;
     }
 
     /**

@@ -449,6 +449,36 @@
     }
 
     /* ===================================================================
+       Cloudflare Turnstile
+    =================================================================== */
+    var turnstileId = null;
+
+    function renderTurnstile() {
+        var el = document.getElementById( 'lvb-turnstile' );
+        if ( ! el || turnstileId !== null || ! window.turnstile ) return;
+        if ( ! $app.find( '#lvb-step-3' ).hasClass( 'active' ) ) return;
+        turnstileId = window.turnstile.render( el, {
+            sitekey          : lvbData.turnstileSiteKey,
+            theme            : 'dark',
+            language         : 'de',
+            'error-callback' : function () { showError( lvbData.botCheckFailed ); },
+        } );
+    }
+
+    function turnstileToken() {
+        return turnstileId !== null ? ( window.turnstile.getResponse( turnstileId ) || '' ) : '';
+    }
+
+    // Tokens are single-use, so every submit needs a fresh one.
+    function resetTurnstile() {
+        if ( turnstileId !== null ) window.turnstile.reset( turnstileId );
+    }
+
+    window.lvbBookingTurnstileReady = function () {
+        if ( $app && $app.length ) renderTurnstile();
+    };
+
+    /* ===================================================================
        Back button
     =================================================================== */
     function onBack() {
@@ -493,6 +523,14 @@
             return;
         }
 
+        var token = turnstileToken();
+        if ( document.getElementById( 'lvb-turnstile' ) && ! token ) {
+            showError( turnstileId === null
+                ? lvbData.botCheckFailed
+                : 'Der Sicherheits-Check ist noch nicht abgeschlossen. Bitte warte einen Moment und klicke dann nochmals auf «Jetzt buchen».' );
+            return;
+        }
+
         $submitBtn.addClass( 'loading' ).prop( 'disabled', true ).text( '' );
 
         var data = {
@@ -509,9 +547,12 @@
             staff_id       : $app.find( '#lvb-staff-id-input' ).val(),
             slot_event_id  : $app.find( '#lvb-slot-event-id' ).val(),
             slot_win_end   : $app.find( '#lvb-slot-win-end' ).val(),
+            website        : $app.find( '#lvb-website' ).val(),
+            cf_turnstile_response : token,
         };
 
         $.post( lvbData.ajaxUrl, data )
+            .always( resetTurnstile )
             .done( function ( res ) {
                 if ( res.success ) {
                     showConfirmation( res.data );
@@ -596,6 +637,8 @@
                 $( this ).addClass( 'completed' );
             }
         } );
+
+        if ( step === 3 ) renderTurnstile();
 
         // Scroll to top of widget
         $( 'html, body' ).animate( { scrollTop: $app.offset().top - 60 }, 300 );
